@@ -1,1 +1,49 @@
 .idea
+
+# C/C++ compilation artifacts
+*.o
+*.obj
+*.out
+*.exe
+a.out
+
+# Libraries (static and shared)
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+
+# Debug symbols
+*.pdb
+*.idb
+*.ildb
+*.dSYM/
+
+# Coverage and profiling
+*.gcno
+*.gcda
+*.lcov
+*.profraw
+*.profdata
+
+# Build directories
+build/
+bin/
+cmake-build-*/
+dist/
+coverage/
+
+# Common compiled binaries without extension
+main
+solution
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -249,3 +249,28 @@ result = some_long_function
 * Use fixed-width types (`uint8_t`, `int32_t`, `uint64_t`) for data storage.
 * Use `size_t` for sizes and indices.
 * Be careful with signed/unsigned comparisons.
+
+---
+
+## 15. Commits
+
+Commits must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+`<type>(<optional scope>): <description>`
+
+#### Allowed Types:
+
+- **`feat`**: A new feature or functionality.
+  - *Example:* `feat(cli): parse input flags`
+- **`fix`**: A bug fix or memory leak resolution.
+  - *Example:* `fix(huffman): free tree nodes on failure`
+- **`docs`**: Documentation-only changes or Doxygen comments.
+  - *Example:* `docs: add doxygen comments to bit_io.h`
+- **`test`**: Adding new automated tests or modifying existing test cases.
+  - *Example:* `test: add cases for invalid cli arguments`
+- **`build`**: Changes that affect the build system or build dependencies.
+  - *Example:* `build: update Makefile to support install target`
+- **`refactor`**: A code change that neither fixes a bug nor adds a feature.
+  - *Example:* `refactor(archive): simplify byte counting logic`
+- **`style`**: Formatting adjustments adhering to `Style.md` that do not affect code logic (whitespace, variable naming conventions, indentation).
+  - *Example:* `style(bit_io): fix indentation and brace placement`

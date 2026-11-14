@@ -1,0 +1,27 @@
+name: C/C++ CI with Valgrind
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    name: Build, Test & Valgrind
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind gcc make
+
+      - name: Build project
+        run: make
+
+      - name: Run automated tests
+        run: make test
