@@ -25,28 +25,33 @@
  * @param index Starting index in the heap array.
  * @return 0 on success, 1 if heap is NULL.
  */
-static int heapify_down(MinHeap* heap,int index) {
-    if (!heap) {
+static int heapify_down(MinHeap* heap, int index)
+{
+    if (!heap)
+    {
         return 1;
     }
-    Node* current= heap->heap[index];
+    Node* current = heap->heap[index];
 
-    while ((index*2+1) < (int)heap->size) {
+    while ((index * 2 + 1) < (int)heap->size)
+    {
         int left = index * 2 + 1;
         int right = index * 2 + 2;
         int smallest = left;
 
-        if (right < (int)heap->size && heap->heap[right]->frequency < heap->heap[left]->frequency) {
+        if (right < (int)heap->size && heap->heap[right]->frequency < heap->heap[left]->frequency)
+        {
             smallest = right;
         }
 
-        if (current->frequency <= heap->heap[smallest]->frequency) {
+        if (current->frequency <= heap->heap[smallest]->frequency)
+        {
             break;
         }
 
         heap->heap[index] = heap->heap[smallest];
 
-        index=smallest;
+        index = smallest;
     }
 
     heap->heap[index] = current;
@@ -66,15 +71,18 @@ static int heapify_down(MinHeap* heap,int index) {
  * @param node Pointer to the node being inserted.
  * @return 0 on success, 1 if parameters are invalid.
  */
-static int heapify_up(MinHeap* heap,int index, Node* node) {
-
-    if (!heap || !node) {
+static int heapify_up(MinHeap* heap, int index, Node* node)
+{
+    if (!heap || !node)
+    {
         return 1;
     }
 
-    while( index > 0 ) {
-        int parent_idx = (index-1)/2;
-        if (heap->heap[parent_idx]->frequency <= node->frequency) {
+    while (index > 0)
+    {
+        int parent_idx = (index - 1) / 2;
+        if (heap->heap[parent_idx]->frequency <= node->frequency)
+        {
             break;
         }
 
@@ -94,8 +102,10 @@ static int heapify_up(MinHeap* heap,int index, Node* node) {
  *
  * @param node Pointer to the node to free. If NULL, nothing is done.
  */
-static void free_node(Node *node) {
-    if (!node) {
+static void free_node(Node *node)
+{
+    if (!node)
+    {
         return;
     }
     free_node(node->left);
@@ -111,11 +121,14 @@ static void free_node(Node *node) {
  *
  * @param heap Pointer to the priority queue to free. If NULL, nothing is done.
  */
-static void free_heap_nodes_and_heap(MinHeap *heap) {
-    if (!heap) {
+static void free_heap_nodes_and_heap(MinHeap *heap)
+{
+    if (!heap)
+    {
         return;
     }
-    for (size_t i = 0; i < heap->size; i++) {
+    for (size_t i = 0; i < heap->size; i++)
+    {
         free_node(heap->heap[i]);
     }
     free_heap(heap);
@@ -134,19 +147,23 @@ static void free_heap_nodes_and_heap(MinHeap *heap) {
  * @param out_heap Pointer where the initialized heap will be stored.
  * @return 0 on success, 1 if capacity is invalid or allocation fails.
  */
-int init_heap(size_t capacity, MinHeap** out_heap) {
-    if (capacity == 0 || !out_heap) {
+int init_heap(size_t capacity, MinHeap** out_heap)
+{
+    if (capacity == 0 || !out_heap)
+    {
         return 1;
     }
 
     *out_heap = (MinHeap*)malloc(sizeof(MinHeap));
 
-    if(!*out_heap) {
+    if (!*out_heap)
+    {
         return 1;
     }
 
     (*out_heap)->heap = (Node**)malloc(capacity * sizeof(Node*));
-    if(!(*out_heap)->heap) {
+    if (!(*out_heap)->heap)
+    {
         free(*out_heap);
         return 1;
     }
@@ -168,25 +185,29 @@ int init_heap(size_t capacity, MinHeap** out_heap) {
  * @param node Pointer to the node to insert.
  * @return 0 on success, 1 if parameters are invalid or allocation fails.
  */
-int insert_heap(MinHeap* heap, Node* node) {
-    if (!heap || !node) {
+int insert_heap(MinHeap* heap, Node* node)
+{
+    if (!heap || !node)
+    {
         return 1;
     }
-    if (heap->size >= heap->capacity) {
+    if (heap->size >= heap->capacity)
+    {
         size_t new_capacity = heap->capacity == 0 ? 4 : heap->capacity * 2;
         Node** new_array = realloc(heap->heap, new_capacity * sizeof(Node*));
-        if (!new_array) {
-            return 1; // Falló realloc, pero heap y heap->heap siguen vivos y válidos
+        if (!new_array)
+        {
+            return 1; // realloc failed, but heap and heap->heap remain valid
         }
         heap->heap = new_array;
         heap->capacity = new_capacity;
     }
 
 
-    int index=(int)heap->size;
+    int index = (int)heap->size;
     heap->size++;
 
-    return heapify_up(heap,index, node);
+    return heapify_up(heap, index, node);
 }
 
 /**
@@ -199,8 +220,10 @@ int insert_heap(MinHeap* heap, Node* node) {
  * @param out_node Pointer where the extracted node will be stored.
  * @return 0 on success, 1 if the heap is empty or parameters are invalid.
  */
-int extract_min(MinHeap* heap, Node** out_node) {
-    if (!heap || !out_node || heap->size == 0) {
+int extract_min(MinHeap* heap, Node** out_node)
+{
+    if (!heap || !out_node || heap->size == 0)
+    {
         return 1;
     }
 
@@ -209,12 +232,13 @@ int extract_min(MinHeap* heap, Node** out_node) {
 
     heap->size--;
 
-    if (heap->size == 0) {
+    if (heap->size == 0)
+    {
         return 0;
     }
     heap->heap[0] = heap->heap[heap->size];
 
-    return heapify_down(heap,0);
+    return heapify_down(heap, 0);
 
 }
 
@@ -228,8 +252,10 @@ int extract_min(MinHeap* heap, Node** out_node) {
  * @param out_node Pointer where the inspected node will be stored.
  * @return 0 on success, 1 if the heap is empty or parameters are invalid.
  */
-int top(MinHeap* heap,Node** out_node) {
-    if (!heap || !out_node || heap->size == 0) {
+int top(MinHeap* heap, Node** out_node)
+{
+    if (!heap || !out_node || heap->size == 0)
+    {
         return 1;
     }
     *out_node = heap->heap[0];
@@ -245,11 +271,14 @@ int top(MinHeap* heap,Node** out_node) {
  *
  * @param heap Pointer to the priority queue to free. If NULL, nothing is done.
  */
-void free_heap(MinHeap* heap) {
-    if (!heap) {
+void free_heap(MinHeap* heap)
+{
+    if (!heap)
+    {
         return;
     }
-    if (heap->heap) {
+    if (heap->heap)
+    {
         free(heap->heap);
     }
     free(heap);
@@ -267,42 +296,50 @@ void free_heap(MinHeap* heap) {
  * @param out_tree Pointer where the constructed Huffman tree will be stored.
  * @return 0 on success, 1 if parameters are invalid or allocation fails.
  */
-int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree) {
-    if (!out_tree || !frequencies) {
+int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree)
+{
+    if (!out_tree || !frequencies)
+    {
         return 1;
     }
 
     HuffmanTree *tree = (HuffmanTree*)malloc(sizeof(HuffmanTree));
-    if (!tree) {
+    if (!tree)
+    {
         return 1;
     }
 
-    MinHeap* heap=NULL;
-    if (init_heap(256, &heap)!=0) {
+    MinHeap* heap = NULL;
+    if (init_heap(256, &heap) != 0)
+    {
         free(tree);
         return 1;
     }
 
 
 
-    for (size_t i = 0; i < 256; i++) {
-        if (frequencies[i]==0) {
+    for (size_t i = 0; i < 256; i++)
+    {
+        if (frequencies[i] == 0)
+        {
             continue;
         }
 
-        Node* node=malloc(sizeof(Node));
-        if (!node) {
+        Node* node = malloc(sizeof(Node));
+        if (!node)
+        {
             free_heap_nodes_and_heap(heap);
             free(tree);
             return 1;
         }
 
         node->frequency = frequencies[i];
-        node->character=i;
-        node->left=NULL;
-        node->right=NULL;
+        node->character = i;
+        node->left = NULL;
+        node->right = NULL;
 
-        if (insert_heap(heap, node) != 0) {
+        if (insert_heap(heap, node) != 0)
+        {
             free(node);
             free_heap_nodes_and_heap(heap);
             free(tree);
@@ -312,14 +349,16 @@ int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree) {
     }
 
 
-    while (heap->size >1) {
-        Node* left=NULL;
-        Node* right=NULL;
+    while (heap->size > 1)
+    {
+        Node* left = NULL;
+        Node* right = NULL;
         extract_min(heap, &right);
         extract_min(heap, &left);
 
-        Node* mix= malloc(sizeof(Node));
-        if (!mix) {
+        Node* mix = malloc(sizeof(Node));
+        if (!mix)
+        {
             free_node(left);
             free_node(right);
             free_heap_nodes_and_heap(heap);
@@ -327,12 +366,13 @@ int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree) {
             return 1;
         }
 
-        mix->frequency=left->frequency+right->frequency;
+        mix->frequency = left->frequency + right->frequency;
 
-        mix->left=left;
-        mix->right=right;
+        mix->left = left;
+        mix->right = right;
 
-        if (insert_heap(heap,mix)!=0) {
+        if (insert_heap(heap, mix) != 0)
+        {
             free_node(mix);
             free_heap_nodes_and_heap(heap);
             free(tree);
@@ -342,32 +382,37 @@ int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree) {
 
     }
 
-    //Case only one char in the file
-    if (heap->size == 1) {
+    // Case: only one char in the file
+    if (heap->size == 1)
+    {
         extract_min(heap, &tree->root);
-        if (tree->root->left==NULL && tree->root->right==NULL) {
+        if (tree->root->left == NULL && tree->root->right == NULL)
+        {
 
-            Node* new_root=malloc(sizeof(Node));
+            Node* new_root = malloc(sizeof(Node));
 
-            if (!new_root) {
+            if (!new_root)
+            {
                 free_node(tree->root);
                 free_heap(heap);
                 free(tree);
                 return 1;
             }
 
-            new_root->right=NULL;
-            new_root->left=tree->root;
-            new_root->frequency=new_root->left->frequency;
-            tree->root=new_root;
+            new_root->right = NULL;
+            new_root->left = tree->root;
+            new_root->frequency = new_root->left->frequency;
+            tree->root = new_root;
 
         }
 
-    } else {
+    }
+    else
+    {
         tree->root = NULL;
     }
 
-    *out_tree=tree;
+    *out_tree = tree;
     free_heap(heap);
     return 0;
 
@@ -382,8 +427,10 @@ int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree) {
  *
  * @param tree Pointer to the Huffman tree to free. If NULL, nothing is done.
  */
-void huffman_tree_free(HuffmanTree *tree) {
-    if (!tree) {
+void huffman_tree_free(HuffmanTree *tree)
+{
+    if (!tree)
+    {
         return;
     }
     free_node(tree->root);
@@ -405,13 +452,16 @@ void huffman_tree_free(HuffmanTree *tree) {
  * @param prefix Buffer that accumulates the binary code string.
  * @param depth Current depth in the tree (index in the prefix buffer).
  */
-static void visit_child(HuffmanCodeTable *table, const Node *node, char *prefix, size_t depth) {
-    if (!node) {
+static void visit_child(HuffmanCodeTable *table, const Node *node, char *prefix, size_t depth)
+{
+    if (!node)
+    {
         return;
     }
 
     // Leaf node: store the generated code
-    if (node->left == NULL && node->right == NULL) {
+    if (node->left == NULL && node->right == NULL)
+    {
         prefix[depth] = '\0';
         strncpy(table->codes[node->character].bits, prefix, sizeof(table->codes[node->character].bits) - 1);
         table->codes[node->character].bits[sizeof(table->codes[node->character].bits) - 1] = '\0';
@@ -420,13 +470,15 @@ static void visit_child(HuffmanCodeTable *table, const Node *node, char *prefix,
     }
 
     // Traverse left (bit '0')
-    if (node->left != NULL) {
+    if (node->left != NULL)
+    {
         prefix[depth] = '0';
         visit_child(table, node->left, prefix, depth + 1);
     }
 
     // Traverse right (bit '1')
-    if (node->right != NULL) {
+    if (node->right != NULL)
+    {
         prefix[depth] = '1';
         visit_child(table, node->right, prefix, depth + 1);
     }
@@ -438,8 +490,10 @@ static void visit_child(HuffmanCodeTable *table, const Node *node, char *prefix,
  * @param out_table Pointer to the table structure to populate.
  * @return 0 on success, 1 on invalid arguments or empty tree.
  */
-int huffman_generate_codes(const HuffmanTree *tree, HuffmanCodeTable *out_table) {
-    if (!tree || !out_table || !tree->root) {
+int huffman_generate_codes(const HuffmanTree *tree, HuffmanCodeTable *out_table)
+{
+    if (!tree || !out_table || !tree->root)
+    {
         return 1;
     }
 

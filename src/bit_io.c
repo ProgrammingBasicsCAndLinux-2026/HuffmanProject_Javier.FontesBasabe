@@ -5,6 +5,10 @@
  * Provides the core logic for writing and reading individual bits to/from file streams,
  * used by the Huffman encoder and decoder for efficient bit-level I/O.
  */
+#include <stdio.h>
+#include <stdint.h>
+
+
 #include "bit_io.h"
 
 

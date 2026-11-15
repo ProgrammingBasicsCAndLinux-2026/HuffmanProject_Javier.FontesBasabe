@@ -34,6 +34,11 @@ bin/
 cmake-build-*/
 dist/
 coverage/
+obj/
+
+# Project executables
+huffman
+test_*_runner
 
 # Common compiled binaries without extension
 main
