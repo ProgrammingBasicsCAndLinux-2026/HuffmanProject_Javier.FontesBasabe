@@ -51,13 +51,25 @@ typedef struct MinHeap {
     size_t capacity; /**< Maximum capacity of the array before resizing is needed. */
 } MinHeap;
 
+/**
+ * @brief A single Huffman code for one character.
+ *
+ * Stores the binary code as a null-terminated string of '0' and '1' characters
+ * and the length of the code in bits.
+ */
 typedef struct HuffmanCode {
-    char bits[256];
-    size_t length;
+    char bits[256];  /**< Binary code string (e.g., "10110"). */
+    size_t length;   /**< Length of the code in bits. */
 } HuffmanCode;
 
+/**
+ * @brief Lookup table mapping each byte value to its Huffman code.
+ *
+ * Contains entries for all 256 possible byte values. Only the entries
+ * for characters present in the source file will have non-zero lengths.
+ */
 typedef struct HuffmanCodeTable {
-    HuffmanCode codes[256];
+    HuffmanCode codes[256];  /**< Array of codes indexed by byte value. */
 } HuffmanCodeTable;
 
 
@@ -147,6 +159,16 @@ int huffman_tree_build(const size_t *frequencies, HuffmanTree **out_tree);
  */
 void huffman_tree_free(HuffmanTree *tree);
 
+/**
+ * @brief Generates Huffman codes for all characters present in the tree.
+ *
+ * Traverses the built Huffman tree and produces a code table where each
+ * character maps to its variable-length binary code string.
+ *
+ * @param tree      Pointer to the built Huffman tree.
+ * @param out_table Pointer to the table structure to populate.
+ * @return 0 on success, 1 on invalid arguments or empty tree.
+ */
 int huffman_generate_codes(const HuffmanTree* tree, HuffmanCodeTable* out_table);
 
 #endif //HUFFMANPROJECT_JAVIER_FONTESBASABE_HUFFMAN_H
